@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { Header } from "./components/Header";
+import { Inter, Playfair_Display } from "next/font/google";
 
 export const metadata: Metadata = {
   title: "The Zoo",
   description: "Created by Medieinstitutet",
 };
+
+const inter = Inter({
+  subsets: ["latin"],
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal"],
+  variable: "--font-playfair",
+});
 
 export default function RootLayout({
   children,
@@ -23,11 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${playfair.variable} h-full antialiased`}>
+      <body className="font-sans min-h-full flex flex-col text-white bg-teal-900">
+        <Header />
+        <main className="flex-grow flex flex-col">{children}</main>
+      </body>
     </html>
   );
 }
