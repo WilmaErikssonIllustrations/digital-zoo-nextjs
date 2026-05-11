@@ -10,7 +10,22 @@ export default function AnimalDetailsPage() {
   useEffect(() => {
     const fetchAnimal = async () => {
       const data = await getAnimalById(Number(id));
-      if (data) setAnimal(data);
+      if (data) {
+        const now = new Date().getTime();
+        const lastFedTime = new Date(data.lastFed).getTime();
+        const threeHoursInMs = 1000 * 60 * 60 * 3;
+        const timePassed = now - lastFedTime;
+        if (data.isFed && timePassed >= threeHoursInMs) {
+          const hungry = {
+            ...data,
+            isFed: false,
+          };
+          setAnimal(hungry);
+          updateAnimal(hungry);
+        } else {
+          setAnimal(data);
+        }
+      }
     };
     fetchAnimal();
   }, [id]);
@@ -20,7 +35,7 @@ export default function AnimalDetailsPage() {
     const udpdatedAnimal: AnimalExt = {
       ...animal,
       isFed: true,
-      lastFed: new Date().toLocaleString(),
+      lastFed: new Date().toISOString(),
     };
     setAnimal(udpdatedAnimal);
     updateAnimal(udpdatedAnimal);
@@ -40,11 +55,11 @@ export default function AnimalDetailsPage() {
         <p>{animal.longDescription}</p>
         <p>
           {animal.isFed
-            ? `Tyvärr kan du inte mata ${animal.name} just nu, men om du kommer tillbaka lite senare är ${animal.name} glad att få lite mat igen!`
+            ? `Tyvärr kan du inte mata ${animal.name} just nu, men om du kommer tillbaka lite senare är ${animal.name} glad att få lite mat igen! Djuren kan matas var tredje timma.`
             : `${animal.name} är hungrig, mata med knappen nedan!`}
         </p>
         <div>
-          <p>Senast matad: {animal.lastFed}</p>
+          <p>Senast matad: {new Date(animal.lastFed).toISOString()}</p>
           <button
             onClick={feedAnimal}
             disabled={animal.isFed}
