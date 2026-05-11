@@ -9,8 +9,8 @@ export const AnimalCard = ({ animal }: AnimalCardProps) => {
   return (
     <>
       <div>
-        <div>
-          <img src="{animal.imageUrl}" alt="{animal.name}" />
+        <div className="">
+          <img src={animal.imageUrl} />
         </div>
         <h2>{animal.name}</h2>
         <p>{animal.shortDescription}</p>
