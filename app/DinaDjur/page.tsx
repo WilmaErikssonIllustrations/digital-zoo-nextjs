@@ -1,27 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Animal } from "../models/Animal";
-import { getAnimals } from "../services/animalService";
 import { AnimalCard } from "../components/AnimalCard";
+import { useAnimals } from "../hooks/useAnimals";
 
 export default function DinaDjurPage() {
-  const [animals, setAnimals] = useState<Animal[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchAnimals = async () => {
-      try {
-        const data = await getAnimals();
-        setAnimals(data);
-      } catch (error) {
-        console.error("djur hämtades ej");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchAnimals();
-  }, []);
+  const { animals, loading } = useAnimals();
 
   if (loading)
     return (
