@@ -1,4 +1,5 @@
 import { Animal } from "../models/Animal";
+import { AnimalExt } from "../models/AnimalExt";
 import {get} from "./serviceBase";
 
 const BASE_URL = "https://animals.azurewebsites.net/api/animals"
@@ -18,4 +19,21 @@ export const getAnimals= async (): Promise<Animal[]> => {
   localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
   return data;
 
+};
+
+export const getAnimalById = async (id:number): Promise<AnimalExt | undefined> => {
+const animals =await getAnimals();
+return animals.find((a) =>a.id ===id) as AnimalExt|undefined;
+} ;
+
+export const updateAnimal =(updatedAnimal: AnimalExt) => {
+const localData = localStorage.getItem(LOCAL_STORAGE_KEY);
+if(localData){
+  const animals: AnimalExt[] = JSON.parse(localData);
+  const index = animals.findIndex((a)=>a.id=== updatedAnimal.id);
+  if (index!== -1){
+    animals[index]=updatedAnimal;
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(animals));
+  }
+}
 };

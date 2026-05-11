@@ -26,7 +26,7 @@ export default function DinaDjurPage() {
   if (loading)
     return (
       <>
-        <div>Laddar...</div>
+        <div>Förbereder Djurparken🐾...</div>
       </>
     );
   else
