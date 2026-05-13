@@ -20,7 +20,7 @@ export default function DinaDjurPage() {
   else
     return (
       <>
-        <div className="w-full text-center h-full flex flex-col gap-10 mt-20 mb-20 justify-center items-center text-amber-50/90 ">
+        <header className="w-full text-center h-full flex flex-col gap-10 mt-20 mb-20 justify-center items-center text-amber-50/90 ">
           <h1 className="text-lg md:text-3xl tracking-tight">
             Välkommen till vår digitala djurpark!
           </h1>
@@ -28,13 +28,13 @@ export default function DinaDjurPage() {
             Här kan du läsa på mer om våra olika djur och du har även möjlighet
             att mata dem.
           </p>
-        </div>
+        </header>
         <div className="w-24 h-px bg-amber-50/20 mx-auto"></div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 p-10 max-w-6xl mx-auto">
+        <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 p-10 max-w-6xl mx-auto">
           {animals.map((animal) => (
             <AnimalCard key={animal.id} animal={animal} />
           ))}
-        </div>
+        </main>
       </>
     );
 }

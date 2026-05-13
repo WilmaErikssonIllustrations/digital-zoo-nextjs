@@ -29,10 +29,12 @@ export default function AnimalDetailsPage() {
       </>
     );
   const isHungry = checkIfHungry(animal.lastFed);
+  const objectPosition =
+    animal.name === "Flaxan" ? "object-[center_20%]" : "object-center";
   return (
     <>
-      <div className="flex justify-center items-center min-h-screen w-full p-8 md:p-12">
-        <div className="flex flex-col justify-center items-center gap-10 w- full max-w-6xl mx-auto bg-zinc-900/70 p-10 md:p-24 text-amber-50/90 rounded">
+      <main className="flex justify-center items-center min-h-screen w-full p-8 md:p-12">
+        <article className="flex flex-col justify-center items-center gap-10 w- full max-w-6xl mx-auto bg-zinc-900/70 p-10 md:p-24 text-amber-50/90 rounded">
           <h1 className="text-4xl font-playfair">{animal.name}</h1>
           <div className="relative overflow-hidden rounded-2xl">
             {isLoading && !hasError && (
@@ -44,10 +46,8 @@ export default function AnimalDetailsPage() {
               className={`w-72 h-72 md:w-96 md:h-96 ${imageClasses} ${
                 hasError ? "p-20 md:p-25" : ""
               }
-                animal.name === "Flaxan"
-                  ? "object-[center_20%]"
-                  : "object-center"
-              }`}
+                ${objectPosition}
+              `}
               ref={imgRef}
               src={displaySrc}
               alt={animal.name}
@@ -62,7 +62,7 @@ export default function AnimalDetailsPage() {
           <p>Senast matad: {new Date(animal.lastFed).toLocaleString()}</p>
           <p className="text-amber-50/70 text-sm md:text-base max-w-prose text-center leading-relaxed italic">
             {animal.isFed
-              ? `Tyvärr kan du inte mata ${animal.name} just nu, men om du kommer tillbaka lite senare är ${animal.name} glad att få lite mat igen! Djuren kan matas var tredje timma.`
+              ? `Tyvärr kan du inte mata ${animal.name} just nu, men om du kommer tillbaka lite senare är ${animal.name} glad att få lite mat igen! Djuren kan matas var fjärde timma.`
               : `${animal.name} är hungrig, mata med knappen nedan!`}
           </p>
           <button
@@ -72,8 +72,8 @@ export default function AnimalDetailsPage() {
           >
             {animal.isFed ? `${animal.name} är Mätt.` : `mata ${animal.name}`}
           </button>
-        </div>
-      </div>
+        </article>
+      </main>
     </>
   );
 }

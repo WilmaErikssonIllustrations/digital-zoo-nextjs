@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { AnimalExt } from "../models/AnimalExt";
-import { getAnimalById, updateAnimal } from "../services/animalService";
+import { getAnimalById, updateAnimal, checkIfHungry } from "../services/animalService";
 
 export const useAnimalDetails = (id: string | string[] | undefined) => {
   const [animal, setAnimal] = useState<AnimalExt | null>(null);
@@ -11,11 +11,8 @@ useEffect(() => {
         if(!id) return;
       const data = await getAnimalById(Number(id));
       if (data) {
-        const now = new Date().getTime();
-        const lastFedTime = new Date(data.lastFed).getTime();
-        const fourHoursInMs = 1000 * 60 * 60 * 4;
-        const timePassed = now - lastFedTime;
-        if (data.isFed && timePassed >= fourHoursInMs) {
+        
+        if (data.isFed && checkIfHungry(data.lastFed)) {
           const hungry = {
             ...data,
             isFed: false,
