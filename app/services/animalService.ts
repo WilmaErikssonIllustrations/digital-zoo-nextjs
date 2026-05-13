@@ -24,7 +24,7 @@ export const getAnimals= async (): Promise<Animal[]> => {
 export const getAnimalById = async (id:number): Promise<AnimalExt | undefined> => {
 const animals =await getAnimals();
 return animals.find((a) =>a.id ===id) as AnimalExt|undefined;
-} ;
+};
 
 export const updateAnimal =(updatedAnimal: AnimalExt) => {
 const localData = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -36,4 +36,12 @@ if(localData){
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(animals));
   }
 }
+};
+
+export const checkIfHungry = (lastFed: string): boolean => {
+  const now = new Date().getTime();
+  const lastFedTime = new Date(lastFed).getTime();
+  const fourHoursInMs = 4 * 60 * 60 * 1000; 
+  
+  return (now - lastFedTime) > fourHoursInMs;
 };

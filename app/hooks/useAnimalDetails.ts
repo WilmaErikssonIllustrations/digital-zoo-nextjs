@@ -13,9 +13,9 @@ useEffect(() => {
       if (data) {
         const now = new Date().getTime();
         const lastFedTime = new Date(data.lastFed).getTime();
-        const threeHoursInMs = 1000 * 60 * 60 * 3;
+        const fourHoursInMs = 1000 * 60 * 60 * 4;
         const timePassed = now - lastFedTime;
-        if (data.isFed && timePassed >= threeHoursInMs) {
+        if (data.isFed && timePassed >= fourHoursInMs) {
           const hungry = {
             ...data,
             isFed: false,
